@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUENO Research Group</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#070d17;color:#e8ecf1;line-height:1.6;overflow-x:hidden}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;overflow:hidden;background:#0a1628}
+.hero-canvas{position:absolute;inset:0;z-index:1}
+.hero-content{position:relative;z-index:2}
+.hero h1{font-size:clamp(48px,10vw,96px);font-weight:500;letter-spacing:14px;color:#fff;text-transform:uppercase;margin-bottom:8px;text-shadow:0 0 40px rgba(74,144,217,0.3)}
+.hero h2{font-size:clamp(12px,2vw,16px);font-weight:400;letter-spacing:8px;color:#8899aa;text-transform:uppercase;margin-bottom:24px}
+.hero .accent-bar{width:60px;height:2px;background:#4a90d9;margin:0 auto 24px;border-radius:1px;box-shadow:0 0 12px rgba(74,144,217,0.5)}
+.hero .tagline{font-size:clamp(14px,2.5vw,18px);color:#aabbcc;letter-spacing:2px;margin-bottom:40px;max-width:600px}
+.hero .cta-group{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero .btn{padding:14px 32px;border-radius:8px;border:1px solid rgba(74,144,217,0.4);background:rgba(74,144,217,0.08);color:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:all .25s ease;text-decoration:none;letter-spacing:1px}
+.hero .btn:hover{background:#4a90d9;border-color:#4a90d9;box-shadow:0 0 20px rgba(74,144,217,0.3)}
+.hero .btn-outline{background:transparent;border-color:rgba(255,255,255,0.15);color:#aabbcc}
+.hero .btn-outline:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.3);color:#fff}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;animation:bounce 2s infinite}
+.scroll-hint svg{width:24px;height:24px;color:#4a90d9;opacity:.6}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* SECTIONS */
+.section{padding:80px 20px;max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(24px,4vw,36px);font-weight:500;color:#fff;margin-bottom:12px;letter-spacing:2px}
+.section-sub{font-size:15px;color:#8899aa;margin-bottom:48px;max-width:500px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:60px}
+.stat-card{padding:28px 16px;border-radius:12px;border:1px solid rgba(74,144,217,0.1);background:rgba(10,22,40,0.6);text-align:center;transition:all .3s ease;position:relative;overflow:hidden}
+.stat-card:hover{border-color:rgba(74,144,217,0.3);transform:translateY(-4px);box-shadow:0 8px 32px rgba(74,144,217,0.08)}
+.stat-card::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:transparent;border-radius:1px;transition:background .3s}
+.stat-card:hover::after{background:#4a90d9}
+.stat-num{font-size:32px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.stat-label{font-size:12px;color:#667788;margin-top:8px;letter-spacing:1px;text-transform:uppercase}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.svc-card{padding:32px;border-radius:12px;border:1px solid rgba(74,144,217,0.08);background:rgba(10,22,40,0.5);cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden}
+.svc-card:hover{border-color:rgba(74,144,217,0.3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(74,144,217,0.1)}
+.svc-card.active{border-color:#4a90d9;background:rgba(74,144,217,0.05)}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:transparent;transition:background .3s}
+.svc-card.active::before{background:#4a90d9}
+.svc-icon{width:40px;height:40px;margin-bottom:16px;color:#4a90d9}
+.svc-card h3{font-size:18px;font-weight:500;color:#fff;margin-bottom:8px}
+.svc-card p{font-size:14px;color:#8899aa;line-height:1.6}
+
+/* DETAIL PANEL */
+.detail-panel{padding:32px;border-radius:12px;border:1px solid rgba(74,144,217,0.15);background:rgba(10,22,40,0.7);margin-top:24px;position:relative;overflow:hidden;animation:fadeIn .4s ease}
+.detail-panel::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#4a90d9}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.detail-panel h4{font-size:20px;font-weight:500;color:#fff;margin-bottom:20px}
+.detail-panel ul{list-style:none;padding:0}
+.detail-panel li{padding:10px 0;padding-left:28px;position:relative;color:#aabbcc;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.detail-panel li:last-child{border-bottom:none}
+.detail-panel li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:#4a90d9;box-shadow:0 0 8px rgba(74,144,217,0.4)}
+
+/* NETWORK VIZ */
+.network-section{padding:60px 20px;text-align:center;background:#070d17;position:relative;overflow:hidden}
+.network-section h3{font-size:14px;font-weight:500;color:#556677;letter-spacing:4px;text-transform:uppercase;margin-bottom:24px}
+.net-canvas{width:100%;max-width:900px;height:200px;margin:0 auto;display:block}
+
+/* BRAND IMAGES */
+.brand-images{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px;margin:0 auto;padding:0 20px 60px}
+.brand-img{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(74,144,217,0.1);aspect-ratio:16/9;background:#0a1628}
+.brand-img img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s}
+.brand-img:hover img{opacity:1}
+.brand-img .img-label{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(transparent,rgba(7,13,23,0.9));font-size:13px;color:#aabbcc;letter-spacing:1px}
+
+/* FOOTER */
+.footer{padding:40px 20px;text-align:center;border-top:1px solid rgba(74,144,217,0.08);background:#070d17}
+.footer p{font-size:13px;color:#556677;letter-spacing:1px}
+.footer .footer-brand{font-size:18px;font-weight:500;color:#fff;letter-spacing:6px;margin-bottom:8px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:1fr}
+  .brand-images{grid-template-columns:1fr}
+  .hero h1{letter-spacing:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <h1>BUENO</h1>
+    <h2>Research Group</h2>
+    <div class="accent-bar"></div>
+    <p class="tagline">Neural Market Intelligence &middot; Connected Consumer Insights &middot; Data-Driven Strategy</p>
+    <div class="cta-group">
+      <a href="#services" class="btn">Explore Services</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section">
+  <h2 class="section-title">By the Numbers</h2>
+  <p class="section-sub">Quantified impact across every engagement.</p>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">500+</div><div class="stat-label">Focus Groups</div></div>
+    <div class="stat-card"><div class="stat-num">12K</div><div class="stat-label">Surveys Fielded</div></div>
+    <div class="stat-card"><div class="stat-num">98%</div><div class="stat-label">Client Retention</div></div>
+    <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Core Services</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <h2 class="section-title">What We Do</h2>
+  <p class="section-sub">Four pillars of market intelligence, each powered by connected data networks.</p>
+  <div class="services-grid" id="servicesGrid">
+    <div class="svc-card active" data-svc="consulting">
+      <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4m-3.05-6.95l-2.83 2.83M7.88 16.12l-2.83 2.83m0-11.31l2.83 2.83m8.49 8.49l2.83 2.83"/></svg>
+      <h3>Strategic Consulting</h3>
+      <p>Market entry, competitive positioning, and growth strategy for brands ready to scale their presence.</p>
+    </div>
+    <div class="svc-card" data-svc="surveys">
+      <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <h3>Market Surveys</h3>
+      <p>Quantitative research design, multi-channel deployment, and statistical analysis at enterprise scale.</p>
+    </div>
+    <div class="svc-card" data-svc="focus">
+      <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <h3>Focus Groups</h3>
+      <p>Qualitative deep-dives: targeted recruitment, professional moderation, and thematic insight synthesis.</p>
+    </div>
+    <div class="svc-card" data-svc="sales">
+      <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+      <h3>Sales Managerial Flow</h3>
+      <p>Pipeline optimization, CRM architecture, and revenue operations for high-velocity sales teams.</p>
+    </div>
+  </div>
+  <div class="detail-panel" id="detailPanel">
+    <h4>Strategic Consulting</h4>
+    <ul>
+      <li>Competitive landscape mapping and white-space identification</li>
+      <li>Go-to-market strategy with phased rollout planning</li>
+      <li>Pricing architecture and monetization model design</li>
+      <li>Brand positioning workshops and messaging frameworks</li>
+    </ul>
+  </div>
+</section>
+
+<!-- NETWORK VIZ -->
+<section class="network-section">
+  <h3>Insight Network</h3>
+  <canvas class="net-canvas" id="netCanvas"></canvas>
+</section>
+
+<!-- BRAND IMAGES -->
+<section class="section" style="padding-top:40px">
+  <h2 class="section-title">Brand Identity</h2>
+  <p class="section-sub">Visual language that connects data to human insight.</p>
+  <div class="brand-images">
+    <div class="brand-img">
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80" alt="BUENO Research Group Logo" loading="lazy">
+      <div class="img-label">Primary Logo &mdash; Starfield Constellation</div>
+    </div>
+    <div class="brand-img">
+      <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" alt="Neural Network Visualization" loading="lazy">
+      <div class="img-label">Neural Network &mdash; Connected Intelligence</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="footer-brand">BUENO</div>
+  <p>Research Group &middot; Consulting &middot; Surveys &middot; Focus Groups &middot; Sales Flow</p>
+  <p style="margin-top:8px;font-size:12px;color:#445566">&copy; 2026 BUENO Research Group. All rights reserved.</p>
+</footer>
+
+<script>
+// HERO NEURAL NETWORK
+const hC = document.getElementById('heroCanvas');
+const hCtx = hC.getContext('2d');
+let hW, hH, hNodes = [], hLinks = [];
+function resizeHero(){
+  const r = hC.parentElement.getBoundingClientRect();
+  hC.width = r.width * window.devicePixelRatio;
+  hC.height = r.height * window.devicePixelRatio;
+  hC.style.width = r.width + 'px';
+  hC.style.height = r.height + 'px';
+  hCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  hW = r.width; hH = r.height;
+  initHero();
+}
+function initHero(){
+  hNodes = []; hLinks = [];
+  const count = 24;
+  for(let i = 0; i < count; i++){
+    hNodes.push({
+      x: Math.random() * hW,
+      y: Math.random() * hH,
+      r: 1.5 + Math.random() * 2.5,
+      vx: (Math.random() - .5) * .25,
+      vy: (Math.random() - .5) * .25,
+      pulse: Math.random() * Math.PI * 2,
+      glow: Math.random() > .7
+    });
+  }
+  for(let i = 0; i < count; i++){
+    for(let j = i + 1; j < count; j++){
+      const d = Math.hypot(hNodes[i].x - hNodes[j].x, hNodes[i].y - hNodes[j].y);
+      if(d < 200) hLinks.push({a: i, b: j, d: d});
+    }
+  }
+}
+function drawHero(){
+  hCtx.clearRect(0, 0, hW, hH);
+  hLinks.forEach(l => {
+    const na = hNodes[l.a], nb = hNodes[l.b];
+    const d = Math.hypot(na.x - nb.x, na.y - nb.y);
+    if(d < 200){
+      hCtx.beginPath();
+      hCtx.moveTo(na.x, na.y);
+      hCtx.lineTo(nb.x, nb.y);
+      const op = (1 - d / 200) * .2;
+      hCtx.strokeStyle = 'rgba(74, 144, 217, ' + op + ')';
+      hCtx.lineWidth = .6;
+      hCtx.stroke();
+    }
+  });
+  hNodes.forEach(n => {
+    n.x += n.vx; n.y += n.vy;
+    if(n.x < 0 || n.x > hW) n.vx *= -1;
+    if(n.y < 0 || n.y > hH) n.vy *= -1;
+    n.pulse += .025;
+    const glow = Math.sin(n.pulse) * .5 + .5;
+    hCtx.beginPath();
+    hCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    hCtx.fillStyle = n.glow ? 'rgba(201, 169, 110, ' + (.5 + glow * .5) + ')' : 'rgba(74, 144, 217, ' + (.4 + glow * .6) + ')';
+    hCtx.fill();
+    hCtx.beginPath();
+    hCtx.arc(n.x, n.y, n.r + 2 + glow * 4, 0, Math.PI * 2);
+    hCtx.fillStyle = n.glow ? 'rgba(201, 169, 110, .06)' : 'rgba(74, 144, 217, .06)';
+    hCtx.fill();
+  });
+  requestAnimationFrame(drawHero);
+}
+resizeHero();
+drawHero();
+window.addEventListener('resize', resizeHero);
+
+// BOTTOM NETWORK VIZ
+const nC = document.getElementById('netCanvas');
+const nCtx = nC.getContext('2d');
+let nW, nH, nNodes = [], nLinks = [];
+function resizeNet(){
+  const r = nC.parentElement.getBoundingClientRect();
+  nC.width = r.width * window.devicePixelRatio;
+  nC.height = 200 * window.devicePixelRatio;
+  nC.style.width = r.width + 'px';
+  nC.style.height = '200px';
+  nCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  nW = r.width; nH = 200;
+  initNet();
+}
+function initNet(){
+  nNodes = []; nLinks = [];
+  const count = 16;
+  for(let i = 0; i < count; i++){
+    nNodes.push({
+      x: 40 + Math.random() * (nW - 80),
+      y: 30 + Math.random() * 140,
+      r: 2.5 + Math.random() * 2,
+      vx: (Math.random() - .5) * .35,
+      vy: (Math.random() - .5) * .35,
+      phase: Math.random() * Math.PI * 2,
+      hub: Math.random() > .75
+    });
+  }
+  for(let i = 0; i < count; i++){
+    for(let j = i + 1; j < count; j++){
+      const d = Math.hypot(nNodes[i].x - nNodes[j].x, nNodes[i].y - nNodes[j].y);
+      if(d < 140) nLinks.push({a: i, b: j});
+    }
+  }
+}
+function drawNet(){
+  nCtx.clearRect(0, 0, nW, nH);
+  nLinks.forEach(l => {
+    const na = nNodes[l.a], nb = nNodes[l.b];
+    const d = Math.hypot(na.x - nb.x, na.y - nb.y);
+    if(d < 140){
+      nCtx.beginPath();
+      nCtx.moveTo(na.x, na.y);
+      nCtx.lineTo(nb.x, nb.y);
+      const op = (1 - d / 140) * .25;
+      nCtx.strokeStyle = 'rgba(74, 144, 217, ' + op + ')';
+      nCtx.lineWidth = .8;
+      nCtx.stroke();
+    }
+  });
+  nNodes.forEach(n => {
+    n.x += n.vx; n.y += n.vy;
+    if(n.x < 20 || n.x > nW - 20) n.vx *= -.8;
+    if(n.y < 20 || n.y > nH - 20) n.vy *= -.8;
+    n.phase += .02;
+    const pulse = Math.sin(n.phase) * .5 + .5;
+    nCtx.beginPath();
+    nCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+    nCtx.fillStyle = n.hub ? 'rgba(201, 169, 110, ' + (.6 + pulse * .4) + ')' : 'rgba(74, 144, 217, ' + (.5 + pulse * .5) + ')';
+    nCtx.fill();
+    if(n.hub){
+      nCtx.beginPath();
+      nCtx.arc(n.x, n.y, n.r + 4 + pulse * 5, 0, Math.PI * 2);
+      nCtx.fillStyle = 'rgba(201, 169, 110, .08)';
+      nCtx.fill();
+      nCtx.beginPath();
+      nCtx.arc(n.x, n.y, n.r + 1.5, 0, Math.PI * 2);
+      nCtx.strokeStyle = 'rgba(201, 169, 110, ' + (.3 + pulse * .3) + ')';
+      nCtx.lineWidth = 1;
+      nCtx.stroke();
+    } else {
+      nCtx.beginPath();
+      nCtx.arc(n.x, n.y, n.r + 3 + pulse * 4, 0, Math.PI * 2);
+      nCtx.fillStyle = 'rgba(74, 144, 217, .05)';
+      nCtx.fill();
+    }
+  });
+  requestAnimationFrame(drawNet);
+}
+resizeNet();
+drawNet();
+window.addEventListener('resize', resizeNet);
+
+// SERVICE SWITCHING
+const details = {
+  consulting: {title: 'Strategic Consulting', items: ['Competitive landscape mapping and white-space identification', 'Go-to-market strategy with phased rollout planning', 'Pricing architecture and monetization model design', 'Brand positioning workshops and messaging frameworks']},
+  surveys: {title: 'Market Surveys', items: ['Custom instrument design with validated Likert and semantic scales', 'Multi-channel deployment: web, SMS, phone, and in-person', 'Real-time dashboard with cross-tab and significance testing', 'Automated reporting with executive summary generation']},
+  focus: {title: 'Focus Groups', items: ['Hyper-targeted recruitment with screeners and quotas', 'Professional moderation with projective techniques', 'Video capture with timestamped thematic coding', 'Insight synthesis into actionable recommendation decks']},
+  sales: {title: 'Sales Managerial Flow', items: ['CRM audit and architecture redesign (HubSpot, Salesforce)', 'Pipeline velocity analysis and bottleneck identification', 'Quota-setting and compensation plan modeling', 'Sales enablement content and playbooks']}
+};
+document.querySelectorAll('.svc-card').forEach(el => {
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.svc-card').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    const d = details[el.dataset.svc];
+    const panel = document.getElementById('detailPanel');
+    panel.style.animation = 'none';
+    panel.offsetHeight;
+    panel.innerHTML = '<h4>' + d.title + '</h4><ul>' + d.items.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+    panel.style.animation = 'fadeIn .4s ease';
+  });
+});
+</script>
+</body>
+</html>
